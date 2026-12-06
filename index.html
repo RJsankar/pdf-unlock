@@ -17,16 +17,26 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 14px
 #show{background:transparent;color:var(--mut);border:1px solid var(--mut)}
 #go{width:100%;margin-top:16px;background:var(--acc);color:#fff;font-weight:600}#go:disabled{opacity:.5;cursor:default}
 #msg{margin-top:14px;min-height:1.4em;font-size:.95rem}.err{color:var(--bad)}.ok{color:var(--ok)}
+#list{list-style:none;margin:12px 0 0;padding:0;max-height:240px;overflow:auto}
+#list li{display:flex;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid #8883;font-size:.9rem}
+#list .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list .s{font-size:.8rem;color:var(--mut)}
+#list .s.ok{color:var(--ok)}#list .s.err{color:var(--bad)}#list button{padding:2px 8px;background:transparent;color:var(--mut);font-size:1.1rem}
+#bar{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:.85rem;color:var(--mut)}#clear{background:transparent;color:var(--acc);padding:2px 4px}
+#prog{height:6px;background:#8883;border-radius:4px;margin-top:12px;overflow:hidden}#fill{height:100%;width:0;background:var(--acc);transition:width .2s}
+small{font-size:.8rem;color:var(--mut)}
 footer{margin-top:16px;font-size:.8rem;color:var(--mut);text-align:center}
 </style></head><body><main>
 <h1>🔓 PDF Unlock</h1>
-<p class="sub">Remove a PDF password. Your file never leaves this device.</p>
+<p class="sub">Remove the password from one or many PDFs (same password). Files never leave this device.</p>
 <div class="card">
- <div id="drop" tabindex="0" role="button">Drop a PDF here or tap to choose</div>
- <input id="f" type="file" accept="application/pdf,.pdf" hidden>
+ <div id="drop" tabindex="0" role="button">Drop PDFs here or tap to choose<br><small>Select up to 50 files</small></div>
+ <input id="f" type="file" accept="application/pdf,.pdf" multiple hidden>
+ <ul id="list" aria-label="Selected files"></ul>
+ <div id="bar"><span id="count"></span><button id="clear" type="button" hidden>Clear all</button></div>
  <label for="pw">PDF password</label>
  <div class="pw"><input id="pw" type="password" autocomplete="off"><button id="show" type="button">Show</button></div>
  <button id="go" disabled>Remove password</button>
+ <div id="prog" hidden><div id="fill"></div></div>
  <div id="msg" role="status"></div>
 </div>
 <footer>Runs fully in your browser (qpdf compiled to WebAssembly). Works offline once loaded.</footer>
