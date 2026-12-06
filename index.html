@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; worker-src 'self' blob:">
+<title>PDF Unlock</title>
+<style>
+:root{--bg:#f6f5f2;--ink:#1d1d1f;--mut:#6b6b70;--acc:#2f5bea;--card:#fff;--bad:#c0262d;--ok:#1b7a43}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--ink:#f2f2f3;--mut:#9a9aa1;--card:#1f1f23;--acc:#6b8cff;--bad:#ff6b73;--ok:#4cc58a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}
+main{width:100%;max-width:480px}h1{font-size:1.5rem;margin:0 0 4px}p.sub{color:var(--mut);margin:0 0 20px;font-size:.92rem}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 1px 3px #0002}
+#drop{border:2px dashed var(--mut);border-radius:12px;padding:32px 12px;text-align:center;cursor:pointer;word-break:break-all}
+#drop:hover,#drop.over,#drop:focus-visible{border-color:var(--acc);outline:none;background:#2f5bea12}
+label{display:block;margin-top:14px;font-size:.85rem;color:var(--mut)}
+.pw{display:flex;gap:8px}input[type=password],input[type=text]{flex:1;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--mut);background:transparent;color:var(--ink);min-width:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 14px}
+#show{background:transparent;color:var(--mut);border:1px solid var(--mut)}
+#go{width:100%;margin-top:16px;background:var(--acc);color:#fff;font-weight:600}#go:disabled{opacity:.5;cursor:default}
+#msg{margin-top:14px;min-height:1.4em;font-size:.95rem}.err{color:var(--bad)}.ok{color:var(--ok)}
+footer{margin-top:16px;font-size:.8rem;color:var(--mut);text-align:center}
+</style></head><body><main>
+<h1>🔓 PDF Unlock</h1>
+<p class="sub">Remove a PDF password. Your file never leaves this device.</p>
+<div class="card">
+ <div id="drop" tabindex="0" role="button">Drop a PDF here or tap to choose</div>
+ <input id="f" type="file" accept="application/pdf,.pdf" hidden>
+ <label for="pw">PDF password</label>
+ <div class="pw"><input id="pw" type="password" autocomplete="off"><button id="show" type="button">Show</button></div>
+ <button id="go" disabled>Remove password</button>
+ <div id="msg" role="status"></div>
+</div>
+<footer>Runs fully in your browser (qpdf compiled to WebAssembly). Works offline once loaded.</footer>
+</main>
+<script src="qpdf.js"></script>
+<script src="app.js"></script>
+</body></html>
